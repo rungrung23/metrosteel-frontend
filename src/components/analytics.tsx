@@ -32,10 +32,6 @@ export default function Analytics() {
   if (!ENABLE_ANALYTICS) return null;
 
   return <>
-    <Script id="gtm-init" strategy="beforeInteractive">{`
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-    `}</Script>
     <Script id="gtm-loader" strategy="afterInteractive" src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
   </>;
 }
