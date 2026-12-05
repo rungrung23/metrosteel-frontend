@@ -1,7 +1,7 @@
 import type { WpContent } from "@/lib/wordpress";
 import { decodeHtml, expandLegacyShortcodes, getFeaturedImage } from "@/lib/wordpress";
 
-export default function WordPressContent({ item }: { item: WpContent }) {
+export default async function WordPressContent({ item }: { item: WpContent }) {
   const featured = getFeaturedImage(item);
   const renderedContent = await expandLegacyShortcodes(item);
   const elementor = item.content?.rendered?.includes("data-elementor-type");
