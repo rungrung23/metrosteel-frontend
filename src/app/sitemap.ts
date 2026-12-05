@@ -16,6 +16,6 @@ async function entries(type: "pages" | "posts"): Promise<Entry[]> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [pages, posts] = await Promise.all([entries("pages"), entries("posts")]);
   return [...pages, ...posts]
-    .filter(item => item.link && item.slug && !excluded.has(item.slug) && item.meta?._yoast_wpseo_meta-robots-noindex !== "1")
+    .filter(item => item.link && item.slug && !excluded.has(item.slug) && item.meta?.["_yoast_wpseo_meta-robots-noindex"] !== "1")
     .map(item => ({ url: item.link as string, lastModified: item.modified ? new Date(item.modified) : undefined }));
 }
