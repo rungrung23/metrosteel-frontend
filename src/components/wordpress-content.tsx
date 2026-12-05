@@ -17,6 +17,10 @@ function removeLegacyGlobalElements(html: string) {
 
   // Some old Elementor pages output their legacy menu as a nav element rather than a section.
   html = html.replace(/<nav\b[^>]*class="[^"]*(?:elementor-nav-menu|elementor-widget-nav-menu)[^"]*"[^>]*>[\s\S]*?<\/nav>/gi, "");
+  // Elementor marks entrance-animated widgets as invisible until its frontend JS runs.
+  // In a headless Next.js render that JS is intentionally not booted, so remove the
+  // visibility gate while keeping the rest of the authored Elementor classes/styles.
+  html = html.replace(/\\belementor-invisible\\b/g, "");
   return html;
 }
 
@@ -26,7 +30,7 @@ export default async function WordPressContent({ item }: { item: WpContent }) {
   const elementor = item.content?.rendered?.includes("data-elementor-type");
 
   return (
-    <main className="wp-cms-page">
+    <main className={"wp-cms-page" + (item.slug === "portofolio" ? " wp-cms-page--portfolio" : "")}>
       {elementor && <>
         <link rel="stylesheet" href="https://metrosteel.co.id/wp-content/plugins/elementor/assets/css/frontend.min.css" />
         <link rel="stylesheet" href="https://metrosteel.co.id/wp-content/plugins/elementor-pro/assets/css/frontend.min.css" />
