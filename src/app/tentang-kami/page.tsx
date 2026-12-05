@@ -1,3 +1,16 @@
-import PageLayout from "@/components/page-layout";
-export const metadata = { title: "Tentang Kami" };
-export default function Page() { return <PageLayout title="Tentang Kami" description="Kenali Metro Steel dan layanan yang disediakan untuk kebutuhan material serta konstruksi."><div className="service-card"><p className="lead">Konten profil perusahaan akan disalin dan diverifikasi dari halaman WordPress yang aktif agar sejarah, cakupan layanan, alamat, dan informasi perusahaan tetap akurat.</p></div></PageLayout>; }
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import WordPressContent from "@/components/wordpress-content";
+import { getWpContentBySlug, getWpMetadata } from "@/lib/wordpress";
+
+export const revalidate = 300;
+const slug = "tentang-kami";
+export async function generateMetadata(): Promise<Metadata> {
+  const item = await getWpContentBySlug(slug);
+  return item ? getWpMetadata(item) : { title: "Tentang Kami" };
+}
+export default async function AboutPage() {
+  const item = await getWpContentBySlug(slug);
+  if (!item) notFound();
+  return <WordPressContent item={item} />;
+}
