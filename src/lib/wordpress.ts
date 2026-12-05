@@ -83,7 +83,7 @@ export function getFeaturedImage(item: WpContent) {
 type WpMedia = { id: number; source_url: string; alt_text?: string };
 
 function shortcodeAttribute(attributes: string, key: string) {
-  const pattern = new RegExp(`(?:^|\\s)${key}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|&#8221;([^&#]*?)&#8243;|([^\\s\\]]+))`, "i");
+  const pattern = new RegExp("(?:^|\\s)" + key + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|&#8221;([^&#]*?)&#8243;|([^\\s\\]]+))", "i");
   const match = attributes.match(pattern);
   return decodeHtml(match?.[1] ?? match?.[2] ?? match?.[3] ?? match?.[4] ?? "");
 }
@@ -94,7 +94,7 @@ function escapeAttribute(value: string) {
 
 export async function expandLegacyShortcodes(item: WpContent) {
   let html = item.content?.rendered || "";
-  const shortcodeMatches = [...html.matchAll(/\\[(ux_gallery|ux_image|ux_banner)\\b([^\\]]*)\\]/gi)];
+  const shortcodeMatches = [...html.matchAll(/\[(ux_gallery|ux_image|ux_banner)\b([^\]]*)\]/gi)];
   const mediaIds = new Set<number>();
   for (const match of shortcodeMatches) {
     const kind = match[1].toLowerCase();
@@ -108,7 +108,7 @@ export async function expandLegacyShortcodes(item: WpContent) {
   let media = new Map<number, WpMedia>();
   if (mediaIds.size) {
     const include = [...mediaIds].join(",");
-    const found = await wpFetch<WpMedia[]>(`/media?include=${include}&per_page=100&_fields=id,source_url,alt_text`);
+    const found = await wpFetch<WpMedia[]>("/media?include=" + include + "&per_page=100&_fields=id,source_url,alt_text");
     media = new Map((found || []).map(entry => [entry.id, entry]));
   }
 
@@ -119,43 +119,43 @@ export async function expandLegacyShortcodes(item: WpContent) {
       const ids = shortcodeAttribute(attributes, "ids").split(",").map(value => Number.parseInt(value.trim(), 10)).filter(Number.isInteger);
       const figures = ids.map(id => {
         const image = media.get(id);
-        return image ? `<figure><img src="${escapeAttribute(image.source_url)}" alt="${escapeAttribute(image.alt_text || "")}" loading="lazy"></figure>` : "";
+        return image ? '<figure><img src="' + escapeAttribute(image.source_url) + '" alt="' + escapeAttribute(image.alt_text || "") + '" loading="lazy"></figure>' : "";
       }).join("");
-      html = html.replace(match[0], `<div class="wp-gallery">${figures}</div>`);
+      html = html.replace(match[0], '<div class="wp-gallery">' + figures + "</div>");
     } else if (kind === "ux_image") {
       const id = Number.parseInt(shortcodeAttribute(attributes, "id"), 10);
       const image = media.get(id);
-      html = html.replace(match[0], image ? `<figure class="wp-inline-image"><img src="${escapeAttribute(image.source_url)}" alt="${escapeAttribute(image.alt_text || "")}" loading="lazy"></figure>` : "");
+      html = html.replace(match[0], image ? '<figure class="wp-inline-image"><img src="' + escapeAttribute(image.source_url) + '" alt="' + escapeAttribute(image.alt_text || "") + '" loading="lazy"></figure>' : "");
     }
   }
 
-  html = html.replace(/\\[ux_banner\\b([^\\]]*)\\]/gi, (_tag, attributes: string) => {
+  html = html.replace(/\[ux_banner\b([^\]]*)\]/gi, (_tag, attributes: string) => {
     const id = Number.parseInt(shortcodeAttribute(attributes, "bg"), 10);
     const image = media.get(id);
-    return image ? `<section class="wp-ux-banner" style="background-image:url('${escapeAttribute(image.source_url)}')">` : '<section class="wp-ux-banner">';
+    return image ? '<section class="wp-ux-banner" style="background-image:url(\'' + escapeAttribute(image.source_url) + '\')">' : '<section class="wp-ux-banner">';
   });
-  html = html.replace(/\\[\\/ux_banner\\]/gi, "</section>");
-  html = html.replace(/\\[text_box\\b[^\\]]*\\]/gi, '<div class="wp-ux-textbox">').replace(/\\[\\/text_box\\]/gi, "</div>");
-  html = html.replace(/\\[row\\b[^\\]]*\\]/gi, '<div class="wp-row">').replace(/\\[\\/row\\]/gi, "</div>");
-  html = html.replace(/\\[col\\b([^\\]]*)\\]/gi, (_tag, attributes: string) => {
+  html = html.replace(/\[\/ux_banner\]/gi, "</section>");
+  html = html.replace(/\[text_box\b[^\]]*\]/gi, '<div class="wp-ux-textbox">').replace(/\[\/text_box\]/gi, "</div>");
+  html = html.replace(/\[row\b[^\]]*\]/gi, '<div class="wp-row">').replace(/\[\/row\]/gi, "</div>");
+  html = html.replace(/\[col\b([^\]]*)\]/gi, (_tag, attributes: string) => {
     const span = Number.parseInt(shortcodeAttribute(attributes, "span"), 10);
     const width = span > 0 && span <= 12 ? (span / 12) * 100 : 100;
-    return `<div class="wp-col" style="--wp-col-width:${width}%">`;
-  }).replace(/\\[\\/col\\]/gi, "</div>");
-  html = html.replace(/\\[gap\\b([^\\]]*)\\]/gi, (_tag, attributes: string) => {
+    return '<div class="wp-col" style="--wp-col-width:' + width + '%">';
+  }).replace(/\[\/col\]/gi, "</div>");
+  html = html.replace(/\[gap\b([^\]]*)\]/gi, (_tag, attributes: string) => {
     const height = shortcodeAttribute(attributes, "height");
-    const safeHeight = /^\\d+(?:\\.\\d+)?(?:px|rem|em|vh)?$/.test(height) ? height : "24px";
-    return `<div class="wp-gap" style="height:${safeHeight}"></div>`;
+    const safeHeight = /^\d+(?:\.\d+)?(?:px|rem|em|vh)?$/.test(height) ? height : "24px";
+    return '<div class="wp-gap" style="height:' + safeHeight + '"></div>';
   });
-  html = html.replace(/\\[accordion\\]/gi, '<div class="wp-accordion">').replace(/\\[\\/accordion\\]/gi, "</div>");
-  html = html.replace(/\\[accordion-item\\b([^\\]]*)\\]/gi, (_tag, attributes: string) => `<details><summary>${escapeAttribute(shortcodeAttribute(attributes, "title"))}</summary>`).replace(/\\[\\/accordion-item\\]/gi, "</details>");
-  html = html.replace(/\\[title\\b([^\\]]*)\\]/gi, (_tag, attributes: string) => `<h2>${escapeAttribute(shortcodeAttribute(attributes, "text"))}</h2>`);
-  html = html.replace(/\\[button\\b([^\\]]*)\\]/gi, (_tag, attributes: string) => {
+  html = html.replace(/\[accordion\]/gi, '<div class="wp-accordion">').replace(/\[\/accordion\]/gi, "</div>");
+  html = html.replace(/\[accordion-item\b([^\]]*)\]/gi, (_tag, attributes: string) => '<details><summary>' + escapeAttribute(shortcodeAttribute(attributes, "title")) + "</summary>").replace(/\[\/accordion-item\]/gi, "</details>");
+  html = html.replace(/\[title\b([^\]]*)\]/gi, (_tag, attributes: string) => "<h2>" + escapeAttribute(shortcodeAttribute(attributes, "text")) + "</h2>");
+  html = html.replace(/\[button\b([^\]]*)\]/gi, (_tag, attributes: string) => {
     const label = escapeAttribute(shortcodeAttribute(attributes, "text") || "Selengkapnya");
     const href = shortcodeAttribute(attributes, "link");
-    return href.startsWith("http") || href.startsWith("/") ? `<a class="wp-shortcode-button" href="${escapeAttribute(href)}">${label}</a>` : `<span class="wp-shortcode-button">${label}</span>`;
+    return href.startsWith("http") || href.startsWith("/") ? '<a class="wp-shortcode-button" href="' + escapeAttribute(href) + '">' + label + "</a>" : '<span class="wp-shortcode-button">' + label + "</span>";
   });
-  return html.replace(/\\[\\/?(?:row|col|ux_banner|text_box|ux_gallery|ux_image|gap|accordion|accordion-item|title|button)\\b[^\\]]*\\]/gi, "");
+  return html.replace(/\[\/?(?:row|col|ux_banner|text_box|ux_gallery|ux_image|gap|accordion|accordion-item|title|button)\b[^\]]*\]/gi, "");
 }
 
 export function getWpMetadata(item: WpContent) {
