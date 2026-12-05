@@ -60,19 +60,20 @@ export function decodeHtml(value = "") {
 }
 
 export async function getWpPageById(id: number) {
-  return wpFetch<WpContent>(`/pages/${id}?_embed=1`);
+  return wpFetch<WpContent>(`/pages/${id}?_embed=1&_fields=id,slug,link,date,modified,title,content,excerpt,featured_media,yoast_head_json,_embedded`);
 }
 
 export async function getWpContentBySlug(slug: string): Promise<WpContent | null> {
   const safeSlug = encodeURIComponent(slug);
-  const pages = await wpFetch<WpContent[]>(`/pages?slug=${safeSlug}&_embed=1`);
+  const fields = "_fields=id,slug,link,date,modified,title,content,excerpt,featured_media,yoast_head_json,_embedded";
+  const pages = await wpFetch<WpContent[]>(`/pages?slug=${safeSlug}&_embed=1&${fields}`);
   if (pages?.[0]) return pages[0];
-  const posts = await wpFetch<WpContent[]>(`/posts?slug=${safeSlug}&_embed=1`);
+  const posts = await wpFetch<WpContent[]>(`/posts?slug=${safeSlug}&_embed=1&${fields}`);
   return posts?.[0] ?? null;
 }
 
 export async function getWpPosts(perPage = 100) {
-  return (await wpFetch<WpContent[]>(`/posts?status=publish&per_page=${perPage}&orderby=date&order=desc&_embed=1`)) ?? [];
+  return (await wpFetch<WpContent[]>(`/posts?status=publish&per_page=${perPage}&orderby=date&order=desc&_embed=1&_fields=id,slug,link,date,modified,title,excerpt,featured_media,_embedded`)) ?? [];
 }
 
 export function getFeaturedImage(item: WpContent) {
