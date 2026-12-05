@@ -216,3 +216,43 @@ a { color: inherit; text-decoration: none; }
   body { padding-bottom:0 !important; }
 }
 .site-footer { display:none !important; }
+
+
+/* Elementor headless visibility + portfolio presentation */
+.wp-cms-content .elementor-invisible { visibility: visible !important; }
+.wp-cms-page--portfolio { background:#f7f9fc; padding:24px 0 64px; }
+.wp-cms-page--portfolio .wp-cms-content { max-width:100%; }
+.wp-cms-page--portfolio .elementor-top-section { padding-left:clamp(16px,3vw,36px); padding-right:clamp(16px,3vw,36px); }
+.wp-cms-page--portfolio .elementor-container { max-width:1180px; margin-left:auto; margin-right:auto; }
+.wp-cms-page--portfolio .elementor-widget-heading .elementor-heading-title { color:#173b8f; line-height:1.2; }
+.wp-cms-page--portfolio .elementor-widget-text-editor { color:#536178; line-height:1.75; }
+.wp-cms-page--portfolio .elementor-widget-image img,
+.wp-cms-page--portfolio .elementor-widget-gallery img,
+.wp-cms-page--portfolio .elementor-widget-image-gallery img,
+.wp-cms-page--portfolio .elementor-widget-portfolio img {
+  display:block; width:100%; height:100%; max-height:360px; object-fit:cover;
+  border-radius:14px; box-shadow:0 12px 30px rgba(18,38,74,.12);
+}
+.wp-cms-page--portfolio .elementor-widget-image,
+.wp-cms-page--portfolio .elementor-widget-gallery,
+.wp-cms-page--portfolio .elementor-widget-image-gallery,
+.wp-cms-page--portfolio .elementor-widget-portfolio { margin-bottom:18px; }
+.wp-cms-page--portfolio .elementor-widget-gallery .gallery,
+.wp-cms-page--portfolio .elementor-widget-image-gallery .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.wp-cms-page--portfolio .elementor-widget-gallery .gallery-item,
+.wp-cms-page--portfolio .elementor-widget-image-gallery .gallery-item { width:100% !important; margin:0 !important; }
+.wp-cms-page--portfolio .elementor-widget-gallery a,
+.wp-cms-page--portfolio .elementor-widget-image-gallery a { display:block; overflow:hidden; border-radius:14px; }
+.wp-cms-page--portfolio .elementor-widget-gallery img,
+.wp-cms-page--portfolio .elementor-widget-image-gallery img { transition:transform .35s ease; }
+.wp-cms-page--portfolio .elementor-widget-gallery a:hover img,
+.wp-cms-page--portfolio .elementor-widget-image-gallery a:hover img { transform:scale(1.04); }
+@media(max-width:760px) {
+  .wp-cms-page--portfolio { padding-top:12px; }
+  .wp-cms-page--portfolio .elementor-widget-gallery .gallery,
+  .wp-cms-page--portfolio .elementor-widget-image-gallery .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .wp-cms-page--portfolio .elementor-widget-image img,
+  .wp-cms-page--portfolio .elementor-widget-gallery img,
+  .wp-cms-page--portfolio .elementor-widget-image-gallery img,
+  .wp-cms-page--portfolio .elementor-widget-portfolio img { max-height:220px; border-radius:10px; }
+}
