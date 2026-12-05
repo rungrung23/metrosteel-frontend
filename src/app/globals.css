@@ -120,3 +120,99 @@ a { color: inherit; text-decoration: none; }
  .slider-next { right:10px; }
  .slider-dots { bottom:12px; }
 }
+
+
+/* Mobile header: hamburger | centered logo | WhatsApp */
+.mobile-menu-toggle,.mobile-whatsapp { display:none; }
+@media(max-width:760px) {
+  .site-header { position:sticky; top:0; }
+  .header-inner {
+    min-height:68px;
+    padding:9px 16px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:8px;
+  }
+  .mobile-menu-toggle {
+    display:flex;
+    justify-self:start;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    padding:0;
+    border:0;
+    border-radius:9px;
+    color:var(--navy);
+    background:#f1f5fb;
+    cursor:pointer;
+  }
+  .hamburger-lines { display:flex; flex-direction:column; gap:5px; width:21px; }
+  .hamburger-lines i { display:block; height:2px; width:21px; border-radius:2px; background:currentColor; }
+  .hamburger-close { font-size:31px; line-height:1; font-weight:300; }
+  .header-inner > .brand {
+    grid-column:2;
+    grid-row:1;
+    justify-self:center;
+    align-items:center;
+    flex:initial;
+    width:auto;
+  }
+  .brand-mark { font-size:26px; }
+  .brand-name { font-size:8px; letter-spacing:2.5px; margin-top:4px; }
+  .main-nav,.chat-button { display:none !important; }
+  .mobile-whatsapp {
+    display:flex;
+    grid-column:3;
+    grid-row:1;
+    justify-self:end;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    color:#fff;
+    background:#159447;
+    box-shadow:0 3px 10px #15944730;
+  }
+  .mobile-nav-panel {
+    display:grid;
+    gap:0;
+    padding:8px 16px 14px;
+    background:#fff;
+    border-top:1px solid var(--line);
+    box-shadow:0 12px 18px rgba(15,35,75,.09);
+  }
+  .mobile-nav-panel > a,.mobile-nav-panel > details > summary {
+    min-height:47px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7px;
+    border-bottom:1px solid #edf0f5;
+    color:#24324b;
+    font-size:15px;
+    font-weight:650;
+    list-style:none;
+    cursor:pointer;
+  }
+  .mobile-nav-panel summary::-webkit-details-marker { display:none; }
+  .mobile-submenu {
+    display:grid;
+    padding:5px 0 8px 14px;
+    border-bottom:1px solid #edf0f5;
+  }
+  .mobile-submenu a {
+    display:flex;
+    align-items:center;
+    min-height:40px;
+    padding:0 10px;
+    color:#526078;
+    font-size:14px;
+  }
+  .mobile-submenu a:hover { color:var(--navy); background:#f5f7fb; }
+  .mobile-chat { display:none !important; }
+  body { padding-bottom:0 !important; }
+}
+.site-footer { display:none !important; }
