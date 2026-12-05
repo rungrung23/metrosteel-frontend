@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { FormEvent } from "react";
 
 type TableData = { id?: number | string; name?: string; description?: string; data?: unknown; last_modified?: string };
 type PreparedTable = TableData & { rows: string[][] };
@@ -104,7 +105,7 @@ export default function PriceTables({ tables, error }: { tables: TableData[]; er
     setSubmittedQuery("");
   }
 
-  function renderCell(cell: string, key: string) {
+  function renderCell(cell: string) {
     const needle = normalize(submittedQuery);
     if (!needle) return cell;
     const index = normalize(cell).indexOf(needle);
@@ -160,7 +161,7 @@ export default function PriceTables({ tables, error }: { tables: TableData[]; er
                 <tbody>
                   {table.visibleRows.map((row, rowIndex) => (
                     <tr key={rowIndex}>
-                      {row.map((cell, cellIndex) => <td key={cellIndex}>{renderCell(cell, `${rowIndex}-${cellIndex}`)}</td>)}
+                      {row.map((cell, cellIndex) => <td key={cellIndex}>{renderCell(cell)}</td>)}
                     </tr>
                   ))}
                 </tbody>
