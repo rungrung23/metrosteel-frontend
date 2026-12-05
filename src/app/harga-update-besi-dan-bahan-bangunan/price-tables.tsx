@@ -82,7 +82,7 @@ export default function PriceTables({ tables, error }: { tables: TableData[]; er
     if (!submittedQuery.trim()) return 0;
     const needle = normalize(submittedQuery);
     return results.reduce((count, table) => {
-      const titleMatches = normalize(`${table.name ?? ""} ${table.description ?? ""}`).includes(needle);
+      const titleMatches = containsAllTerms(`${table.name ?? ""} ${table.description ?? ""}`, needle);
       return count + (titleMatches ? table.rows.length : table.visibleRows.length);
     }, 0);
   }, [results, submittedQuery]);
