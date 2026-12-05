@@ -49,6 +49,18 @@ a { color: inherit; text-decoration: none; }
 .wp-cms-heading { max-width:1180px; margin:0 auto; padding:32px 24px 10px; }
 .wp-cms-heading h1 { font-size:clamp(30px,4vw,44px); }
 .wp-cms-heading img { max-width:100%; height:auto; max-height:420px; object-fit:cover; }
+.wp-row { display:flex; flex-wrap:wrap; gap:24px; max-width:1180px; margin:24px auto; padding:0 24px; }
+.wp-col { flex:1 1 var(--wp-col-width, 100%); min-width:0; }
+.wp-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0; }
+.wp-gallery figure,.wp-inline-image { margin:0; overflow:hidden; border-radius:10px; }
+.wp-gallery img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.wp-inline-image img { max-width:100%; height:auto; }
+.wp-ux-banner { min-height:220px; display:flex; align-items:center; justify-content:center; padding:32px; margin:18px 0; background-position:center; background-size:cover; background-repeat:no-repeat; border-radius:12px; }
+.wp-ux-textbox { background:#101c3a99; color:white; padding:20px 28px; border-radius:10px; text-align:center; }
+.wp-gap { width:100%; }
+.wp-shortcode-button { display:inline-block; background:var(--navy); color:white; border-radius:7px; padding:12px 18px; margin:8px 0; font-weight:700; }
+.wp-accordion details { border-bottom:1px solid #e2e8f0; padding:14px 0; }
+.wp-accordion summary { cursor:pointer; font-weight:700; }
 .wp-article-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:32px; }
 .wp-article-card { border:1px solid #e4eaf4; border-radius:14px; overflow:hidden; background:white; }
 .wp-article-card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
@@ -62,7 +74,9 @@ a { color: inherit; text-decoration: none; }
  .logo-mark { font-size:30px; }
  .chat-button { padding:10px 13px; }
  .hero { margin:10px 10px 0; min-height:360px; padding:30px 24px; }
- .card-grid,.wp-article-grid { grid-template-columns:1fr; }
+ .card-grid,.wp-article-grid,.wp-gallery { grid-template-columns:1fr; }
+ .wp-col { flex-basis:100%; }
+ .wp-row { padding:0 16px; }
  .wrap { padding:40px 18px; }
  .footer-inner { grid-template-columns:1fr; }
  .mobile-chat { display:block; position:fixed; z-index:30; bottom:0; left:0; right:0; background:var(--navy); color:white; padding:12px 16px; text-align:center; box-shadow:0 -4px 16px #0002; }
