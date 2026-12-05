@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import Analytics from "@/components/analytics";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body><Header />{children}<Footer /><a className="mobile-chat" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Konsultasi Beli Besi via WhatsApp</a></body></html>;
+  return <html lang="id"><body><Analytics /><Header />{children}<Footer /><a className="mobile-chat" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Konsultasi Beli Besi via WhatsApp</a></body></html>;
 }
