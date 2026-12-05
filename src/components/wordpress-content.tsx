@@ -8,6 +8,8 @@ export default async function WordPressContent({ item }: { item: WpContent }) {
   // The Next.js layout already renders the new global header, so remove that legacy section.
   if (item.id === 3640) {
     renderedContent = renderedContent.replace(/<section\b(?=[^>]*data-id="7136bb7")[\s\S]*?<\/section>/i, "");
+    renderedContent = renderedContent.replace(/<section\b(?=[^>]*data-id="d516de7")[\s\S]*?<\/section>/i, "");
+    renderedContent = renderedContent.replace(/<section\b(?=[^>]*data-id="0f674e3")[\s\S]*?<\/section>/i, "");
   }
   const elementor = item.content?.rendered?.includes("data-elementor-type");
   return (
