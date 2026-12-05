@@ -5,11 +5,12 @@ import Footer from "@/components/footer";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://metrosteel.co.id"),
   title: { default: "Metro Steel | Toko Besi Bandung", template: "%s | Metro Steel" },
   description: "Informasi produk besi, bahan bangunan, layanan konstruksi, dan kontak Metro Steel Bandung.",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: false, noarchive: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body><Header />{children}<Footer /><a className="mobile-chat" href={site.whatsapp} target="_blank" rel="noreferrer">Chat / Order via WhatsApp</a></body></html>;
+  return <html lang="id"><body><Header />{children}<Footer /><a className="mobile-chat" href={site.whatsapp}>Kontak Metro Steel</a></body></html>;
 }
