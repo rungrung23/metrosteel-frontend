@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body><Header />{children}<Footer /><a className="mobile-chat" href={site.whatsapp}>Kontak Metro Steel</a></body></html>;
+  return <html lang="id"><body><Header />{children}<Footer /><a className="mobile-chat" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Konsultasi Beli Besi via WhatsApp</a></body></html>;
 }
