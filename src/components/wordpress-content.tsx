@@ -3,7 +3,12 @@ import { decodeHtml, expandLegacyShortcodes, getFeaturedImage } from "@/lib/word
 
 export default async function WordPressContent({ item }: { item: WpContent }) {
   const featured = getFeaturedImage(item);
-  const renderedContent = await expandLegacyShortcodes(item);
+  let renderedContent = await expandLegacyShortcodes(item);
+  // The legacy Elementor homepage embeds its own header (logo, duplicate nav and chat CTA).
+  // The Next.js layout already renders the new global header, so remove that legacy section.
+  if (item.id === 3640) {
+    renderedContent = renderedContent.replace(/<section\\b(?=[^>]*data-id="7136bb7")[\\s\\S]*?<\\/section>/i, "");
+  }
   const elementor = item.content?.rendered?.includes("data-elementor-type");
   return (
     <main className="wp-cms-page">
