@@ -1,23 +1,35 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { menuLinks, serviceLinks, site } from "@/lib/site";
+
+function Chevron() {
+  return <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
 
 export default function Header() {
   return <header className="site-header">
     <div className="header-inner">
-      <Link href="/" aria-label="Metro Steel homepage">
-        <div className="logo-mark">M|S<span className="logo-sub">Corp.</span></div>
+      <Link href="/" className="brand" aria-label="Metro Steel - Home">
+        <span className="brand-mark">M|S</span><span className="brand-name">CORP.</span>
       </Link>
       <nav className="main-nav" aria-label="Navigasi utama">
-        <Link href="/">Home</Link>
-        <Link href="/harga-update-besi-dan-bahan-bangunan/">Harga Besi</Link>
-        <Link href="/pasang-baja-ringan-di-metro-steel-aja/">Baja Ringan</Link>
-        <Link href="/jasa-hotmix-aspal/">Hotmix | Aspal</Link>
-        <Link href="/rental-alat-berat-metro-steel/">Rental Alat Berat</Link>
-        <Link href="/portofolio/">Portofolio</Link>
-        <Link href="/artikel/">Artikel</Link>
-        <Link href="/kontak-kami-official-metro-steel/">Kontak</Link>
+        <Link className="nav-link" href={menuLinks.home.href}>Home</Link>
+        <details className="nav-dropdown">
+          <summary className="nav-link">{menuLinks.products.title}<Chevron /></summary>
+          <div className="nav-submenu">
+            <Link className="nav-sub-link nav-sub-parent" href={menuLinks.products.href}>Semua Produk & Layanan</Link>
+            {serviceLinks.map(item => <Link className="nav-sub-link" href={item.href} key={item.href}>{item.title}</Link>)}
+          </div>
+        </details>
+        <details className="nav-dropdown">
+          <summary className="nav-link">{menuLinks.portfolio.title}<Chevron /></summary>
+          <div className="nav-submenu">
+            <Link className="nav-sub-link" href={menuLinks.portfolio.href}>Portofolio Proyek</Link>
+            <Link className="nav-sub-link" href={menuLinks.blog.href}>{menuLinks.blog.title}</Link>
+          </div>
+        </details>
+        <Link className="nav-link" href={menuLinks.contact.href}>Kontak Kami</Link>
       </nav>
-      <Link className="chat-button" href={site.whatsapp}>Kontak</Link>
+      <a className="chat-button" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Konsultasi Beli Besi <span aria-hidden="true">↗</span></a>
     </div>
   </header>;
 }
