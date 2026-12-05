@@ -66,8 +66,8 @@ export default function PriceTables({ tables, error }: { tables: TableData[]; er
       .filter((table) => selected === "all" || String(table.id ?? table.name ?? "") === selected)
       .map((table) => {
         if (!needle) return { ...table, visibleRows: table.rows, matched: false };
-        const tableMatches = containsAllTerms(`${table.name ?? ""} ${table.description ?? ""}`, needle);
-        const matchingRows = table.rows.filter((row) => containsAllTerms(row.join(" "), needle));
+        const tableMatches = normalize((table.name ?? "") + " " + (table.description ?? "")).split(/\\s+/).filter(Boolean).every((term) => normalize((table.name ?? "") + " " + (table.description ?? "")).includes(term));
+        const matchingRows = table.rows.filter((row) => normalize(row.join(" ")).split(/\\s+/).filter(Boolean).every((term) => normalize(row.join(" ")).includes(term)));
         return {
           ...table,
           // If the table title matches, show its full price list; otherwise show only matching rows.
