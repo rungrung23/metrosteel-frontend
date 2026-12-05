@@ -147,6 +147,7 @@ export async function expandLegacyShortcodes(item: WpContent) {
     const safeHeight = /^\d+(?:\.\d+)?(?:px|rem|em|vh)?$/.test(height) ? height : "24px";
     return '<div class="wp-gap" style="height:' + safeHeight + '"></div>';
   });
+  html = html.replace(/\[ux_slider\b[^\]]*\]/gi, '<div class="wp-slider">').replace(/\[\/ux_slider\]/gi, "</div>");
   html = html.replace(/\[accordion\]/gi, '<div class="wp-accordion">').replace(/\[\/accordion\]/gi, "</div>");
   html = html.replace(/\[accordion-item\b([^\]]*)\]/gi, (_tag, attributes: string) => '<details><summary>' + escapeAttribute(shortcodeAttribute(attributes, "title")) + "</summary>").replace(/\[\/accordion-item\]/gi, "</details>");
   html = html.replace(/\[title\b([^\]]*)\]/gi, (_tag, attributes: string) => "<h2>" + escapeAttribute(shortcodeAttribute(attributes, "text")) + "</h2>");
@@ -155,7 +156,7 @@ export async function expandLegacyShortcodes(item: WpContent) {
     const href = shortcodeAttribute(attributes, "link");
     return href.startsWith("http") || href.startsWith("/") ? '<a class="wp-shortcode-button" href="' + escapeAttribute(href) + '">' + label + "</a>" : '<span class="wp-shortcode-button">' + label + "</span>";
   });
-  return html.replace(/\[\/?(?:row|col|ux_banner|text_box|ux_gallery|ux_image|gap|accordion|accordion-item|title|button)\b[^\]]*\]/gi, "");
+  return html.replace(/\[\/?[a-zA-Z][^\]]*\]/g, "");
 }
 
 export function getWpMetadata(item: WpContent) {
